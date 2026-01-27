@@ -1,0 +1,24 @@
+﻿@model IEnumerable<EISAdvisors.Web.Models.ContactMessage>
+@{ ViewData["Title"] = "Messages"; }
+<section class="container section reveal">
+  <h1 class="mb-3">Contact Messages</h1>
+  <div class="table-responsive card-glass frame glow p-0">
+    <table class="table table-dark table-striped align-middle mb-0">
+      <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th></th></tr></thead>
+      <tbody>
+        @foreach (var m in Model) {
+          <tr>
+            <td>@m.Name</td>
+            <td><a href="mailto:@m.Email">@m.Email</a></td>
+            <td class="text-truncate" style="max-width:420px">@m.Subject</td>
+            <td>@m.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</td>
+            <td class="text-end">
+              <a class="btn btn-sm btn-outline-light" asp-action="Details" asp-route-id="@m.Id">Open</a>
+              <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@m.Id">Delete</a>
+            </td>
+          </tr>
+        }
+      </tbody>
+    </table>
+  </div>
+</section>

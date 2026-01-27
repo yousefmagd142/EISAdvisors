@@ -1,0 +1,18 @@
+﻿@model EISAdvisors.Web.Models.ContactMessage
+@{ ViewData["Title"] = "Message"; }
+<section class="container section reveal">
+  <div class="card-glass frame glow p-4">
+    <h1 class="h4 mb-3">Message from @Model.Name</h1>
+    <p class="mb-1"><strong>Email:</strong> <a href="mailto:@Model.Email">@Model.Email</a></p>
+    <p class="mb-1"><strong>Subject:</strong> @Model.Subject</p>
+    <p class="mb-3"><strong>Date:</strong> @Model.CreatedAt.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</p>
+    <div class="card-glass p-3">
+      <pre class="mb-0" style="white-space:pre-wrap">@Model.Message</pre>
+    </div>
+    <div class="mt-3 d-flex gap-2">
+      <a class="btn btn-brand" href="mailto:@Model.Email?subject=Re:@(Model.Subject)">Reply by email</a>
+      <a class="btn btn-outline-danger" asp-action="Delete" asp-route-id="@Model.Id">Delete</a>
+      <a class="btn btn-outline-light" asp-action="Index">Back</a>
+    </div>
+  </div>
+</section>

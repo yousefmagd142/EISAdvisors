@@ -1,0 +1,111 @@
+@model IEnumerable<EISAdvisors.Web.Models.Video>
+@{ ViewData["Title"] = "Home"; }
+<section class="bg-aurora noise hero">
+  <div class="container py-4">
+    <div class="row align-items-center g-4">
+      <div class="col-lg-6 copy">
+        <div class="card-glass frame glow p-4" data-tilt>
+          <h1 class="fw-bold">Consulting &amp; Training reimagined with a <span class="text-gradient">Stellar</span> experience.</h1>
+          <p class="lead">Fluid animations, rich visual frames, and a fast UI inspired by your reference site—now powered by your own media.</p>
+          <div class="d-flex gap-2 mt-2">
+            <a class="btn btn-brand btn-lg" asp-controller="Contact" asp-action="Index">Start a project</a>
+            <a class="btn btn-outline-light btn-lg" asp-controller="Pages" asp-action="Profile">View profile</a>
+          </div>
+          <div class="mt-3 d-flex flex-wrap gap-2">
+            <span class="badge badge-soft rounded-pill px-3 py-2">Operations Excellence</span>
+            <span class="badge badge-soft rounded-pill px-3 py-2">Digital Transformation</span>
+            <span class="badge badge-soft rounded-pill px-3 py-2">Training Programs</span>
+          </div>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        <div class="frame glow">
+            <div class="inset-vid">
+          <div class="yt-card ratio ratio-16x9 hover-lift" data-tilt>
+                          <video src="~/media/videos/istockphoto-1402594148-640_adpp_is.mp4" autoplay muted loop playsinline></video>
+
+           @*  <a class="yt-overlay" href="@watchUrl" target="_blank" rel="noopener">
+              <div class="play">
+                <svg width="28" height="28" viewBox="0 0 24 24" fill="#0b1020" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg>
+              </div>
+              <span>Open on YouTube</span>
+            </a> *@
+          </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class=" section reveal">
+    <div class="container">
+
+  <h2 class="h3 mb-3 fw-bold">Featured YouTube videos</h2>
+  <div class="row g-4">
+    @foreach (var v in Model) {<div class="col-sm-6 col-lg-3">
+      <div class="frame glow">
+        <div class="inset-vid">
+            <div class="yt-card ratio ratio-16x9 hover-lift" data-tilt>
+            <iframe src="@v.GetEmbedUrl()" title="@v.Title" loading="lazy" allowfullscreen></iframe>
+          <a class="yt-overlay" href="@v.YouTubeUrl" target="_blank" rel="noopener">
+            <div class="play"><svg width="28" height="28" viewBox="0 0 24 24" fill="#0b1020" xmlns="http://www.w3.org/2000/svg"><path d="M8 5v14l11-7z"/></svg></div>
+            <span>Watch on YouTube</span>
+          </a>
+        </div>
+        </div>
+        <div class="inset-vid">
+        <div class="card-glass p-3"><h3 class="h6 mb-0">@v.Title</h3></div>
+        </div>
+      </div>
+    </div>}
+        </div>
+    </div>
+</section>
+
+<section class="container section reveal">
+    <div class="container">
+
+  <h2 class="h3 mb-3 fw-bold">Media showcase</h2>
+  <div class="row g-4">
+    <div class="col-md-6 col-lg-3"><div class="media-tile frame glow hover-lift" data-tilt><video src="~/media/videos/istockphoto-1402594148-640_adpp_is.mp4" autoplay muted loop playsinline></video></div></div><div class="col-md-6 col-lg-3"><div class="media-tile frame glow hover-lift" data-tilt><video src="~/media/videos/istockphoto-2055981060-640_adpp_is.mp4" autoplay muted loop playsinline></video></div></div><div class="col-md-6 col-lg-3"><div class="media-tile frame glow hover-lift" data-tilt><video src="~/media/videos/istockphoto-929555652-640_adpp_is.mp4" autoplay muted loop playsinline></video></div></div><div class="col-md-6 col-lg-3"><div class="media-tile frame glow hover-lift" data-tilt><video src="~/media/videos/istockphoto-1586462621-640_adpp_is.mp4" autoplay muted loop playsinline></video></div></div>
+        </div>
+    </div>
+
+</section>
+
+<section class="section bg-aurora noise reveal">
+    <div class="container">
+        <div class="row g-4">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card-glass frame glow p-4 hover-lift h-100" data-tilt>
+                    <h3 class="h5">Advisory</h3>
+                    <p>
+                        Strategy, operations, and finance—aligned to measurable outcomes.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card-glass frame glow p-4 hover-lift h-100" data-tilt>
+                    <h3 class="h5">Enablement</h3>
+                    <p>
+                        Role-based training tracks, workshops, and on-the-job coaching.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card-glass frame glow p-4 hover-lift h-100" data-tilt>
+                    <h3 class="h5">Delivery</h3>
+                    <p>
+                        Implementation with clear governance, KPIs, and change management.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+

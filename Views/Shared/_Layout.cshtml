@@ -1,0 +1,98 @@
+@using Microsoft.AspNetCore.Identity
+@inject SignInManager<IdentityUser> SignInManager
+@inject UserManager<IdentityUser> UserManager
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - EIS Advisors</title>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="~/css/site.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+</head>
+<body class="bg-dark text-light">
+    <a class="skip-link" href="#content">Skip to content</a>
+    <header class="site-header">
+        <nav class="navbar navbar-expand-lg container">
+            <a class="navbar-brand d-flex align-items-center gap-2" asp-controller="Home" asp-action="Index">
+                <img src="~/brand/logo-eis.svg" alt="EIS Advisors" height="32"/>
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#nav"><span class="navbar-toggler-icon"></span></button>
+            <div class="collapse navbar-collapse" id="nav">
+                <ul class="navbar-nav me-auto ps-4">
+                    <li class="nav-item"><a class="nav-link" asp-controller="Pages" asp-action="Profile">Profile</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Pages" asp-action="Training">Programs</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Pages" asp-action="Consulting">Consulting</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Pages" asp-action="Operations">Operations</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Pages" asp-action="HR">HR</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Pages" asp-action="Finance">Finance</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Pages" asp-action="IT">IT</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="Services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Home" asp-action="About">About</a></li>
+                    <li class="nav-item"><a class="nav-link" asp-controller="Contact" asp-action="Index">Contact</a></li>
+                    @if (User.IsInRole("Admin")) { <li class="nav-item"><a class="nav-link" asp-area="Admin" asp-controller="Dashboard" asp-action="Index">Admin</a></li> }
+                </ul>
+                <ul class="navbar-nav ms-auto">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item"><span class="navbar-text me-2">Hi, @User.Identity?.Name</span></li>
+                        <li class="nav-item">
+                            <form class="d-inline" asp-area="Identity" asp-page="/Account/Logout" asp-route-returnUrl="@Url.Action("Index","Home", new { area = "" })" method="post">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                            </form>
+                        </li>
+                    }
+@*                     else { <li class="nav-item"><a class="btn btn-brand btn-sm" asp-area="Identity" asp-page="/Account/Login">Login</a></li> }
+ *@                </ul>
+            </div>
+        </nav>
+    </header>
+
+    <main id="content">@RenderBody()</main>
+
+   <footer class="site-footer">
+  <div class="container d-flex flex-wrap justify-content-between gap-3">
+      <div class="d-flex align-items-center gap-2">
+          <img src="~/brand/logo-eis.svg" height="24" alt="logo"/>
+          <span class="text-muted">© @DateTime.Now.Year EIS Advisors</span>
+      </div>
+      <div class="footer-links">
+          <a href="mailto:info@eisadvisors.com">info@eisadvisors.com</a>
+          <a href="mailto:contact@eisadvisors.com">contact@eisadvisors.com</a>
+          <a href="mailto:support@eisadvisors.com">support@eisadvisors.com</a>
+          <a href="mailto:training@eisadvisors.com">training@eisadvisors.com</a>
+          <a href="mailto:consulting@eisadvisors.com">consulting@eisadvisors.com</a>
+      </div>
+      <!-- ADD THIS BLOCK -->
+      <div class="footer-social">
+  <a class="soc soc-ln" href="https://www.linkedin.com/company/eisadvisors" target="_blank" rel="noopener" aria-label="LinkedIn">
+    <i class="bi bi-linkedin"></i>
+  </a>
+  <a class="soc soc-x" href="https://twitter.com/eisadvisors" target="_blank" rel="noopener" aria-label="X (Twitter)">
+    <i class="bi bi-twitter-x"></i>
+  </a>
+  <a class="soc soc-yt" href="https://www.youtube.com/" target="_blank" rel="noopener" aria-label="YouTube">
+    <i class="bi bi-youtube"></i>
+  </a>
+  <a class="soc soc-fb" href="https://www.facebook.com/eisadvisors" target="_blank" rel="noopener" aria-label="Facebook">
+    <i class="bi bi-facebook"></i>
+  </a>
+  <a class="soc soc-ig" href="https://www.instagram.com/eisadvisors" target="_blank" rel="noopener" aria-label="Instagram">
+    <i class="bi bi-instagram"></i>
+  </a>
+</div>
+
+      <!-- /ADD THIS BLOCK -->
+  </div>
+</footer>
+
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="~/js/site.js"></script>
+    @RenderSection("Scripts", required: false)
+</body>
+</html>

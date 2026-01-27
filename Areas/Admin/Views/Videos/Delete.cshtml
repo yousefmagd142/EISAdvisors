@@ -1,0 +1,10 @@
+@model EISAdvisors.Web.Models.Video
+@{ ViewData["Title"] = "Delete Video"; }
+<section class="container section">
+  <h1 class="h3 mb-3">Delete video</h1>
+  <div class="alert alert-warning">Are you sure you want to delete <strong>@Model.Title</strong>?</div>
+  <form method="post">
+    <button class="btn btn-danger">Yes, delete</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancel</a>
+  </form>
+</section>

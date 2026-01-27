@@ -1,0 +1,36 @@
+@model EISAdvisors.Web.Models.ContactMessage
+@{ ViewData["Title"] = "Contact"; }
+<section class="bg-aurora noise section">
+  <div class="container">
+    <div class="row g-4">
+      <div class="col-lg-6">
+        <div class="card-glass frame glow p-3">
+          <h1 class="mb-3">Contact us</h1>
+          <ul class="list-group list-group-flush mb-4">
+            <li class="list-group-item bg-transparent text-light">General: <a href="mailto:info@eisadvisors.com">info@eisadvisors.com</a></li>
+            <li class="list-group-item bg-transparent text-light">Inquiries: <a href="mailto:contact@eisadvisors.com">contact@eisadvisors.com</a></li>
+            <li class="list-group-item bg-transparent text-light">Support: <a href="mailto:support@eisadvisors.com">support@eisadvisors.com</a></li>
+            <li class="list-group-item bg-transparent text-light">Training: <a href="mailto:training@eisadvisors.com">training@eisadvisors.com</a></li>
+            <li class="list-group-item bg-transparent text-light">Consulting: <a href="mailto:consulting@eisadvisors.com">consulting@eisadvisors.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="col-lg-6">
+        @if (TempData["ok"] is string ok) { <div class="alert alert-success">@ok</div> }
+        <form asp-action="Index" method="post" class="card-glass frame glow">
+          <div class="card-body">
+         <div class="inset-vid">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <div class="mb-3"><label asp-for="Name" class="form-label"></label><input asp-for="Name" class="form-control" /><span asp-validation-for="Name" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Email" class="form-label"></label><input asp-for="Email" class="form-control" /><span asp-validation-for="Email" class="text-danger"></span></div>
+            <div class="mb-3"><label asp-for="Subject" class="form-label"></label><input asp-for="Subject" class="form-control" /></div>
+            <div class="mb-3"><label asp-for="Message" class="form-label"></label><textarea asp-for="Message" rows="6" class="form-control"></textarea><span asp-validation-for="Message" class="text-danger"></span></div>
+            <button class="btn btn-brand">Send</button>
+            </div>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</section>
+@section Scripts { <partial name="_ValidationScriptsPartial" /> }

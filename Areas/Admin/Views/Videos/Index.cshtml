@@ -1,0 +1,24 @@
+@model IEnumerable<EISAdvisors.Web.Models.Video>
+@{ ViewData["Title"] = "Videos"; }
+<section class="container section">
+  <div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3">Homepage Videos</h1>
+    <a class="btn btn-brand" asp-action="Create">Add video</a>
+  </div>
+  <table class="table table-dark table-striped align-middle">
+    <thead><tr><th>#</th><th>Title</th><th>URL</th><th>Published</th><th></th></tr></thead>
+    <tbody>
+      @foreach (var v in Model) {
+        <tr>
+          <td>@v.DisplayOrder</td><td>@v.Title</td>
+          <td class="text-truncate" style="max-width:300px">@v.YouTubeUrl</td>
+          <td>@(v.IsPublished ? "Yes" : "No")</td>
+          <td class="text-end">
+            <a class="btn btn-sm btn-outline-light" asp-action="Edit" asp-route-id="@v.Id">Edit</a>
+            <a class="btn btn-sm btn-outline-danger" asp-action="Delete" asp-route-id="@v.Id">Delete</a>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</section>

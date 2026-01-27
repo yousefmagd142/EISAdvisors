@@ -1,0 +1,13 @@
+﻿@model EISAdvisors.Web.Models.ContactMessage
+@{ ViewData["Title"] = "Delete Message"; }
+<section class="container section reveal">
+  <div class="card-glass frame glow p-4">
+    <h1 class="h4 mb-3">Delete message?</h1>
+    <p><strong>From:</strong> @Model.Name (@Model.Email)</p>
+    <p><strong>Subject:</strong> @Model.Subject</p>
+    <form method="post">
+      <button class="btn btn-danger">Delete</button>
+      <a class="btn btn-outline-light" asp-action="Index">Cancel</a>
+    </form>
+  </div>
+</section>
