@@ -1,0 +1,132 @@
+@using EISAdvisors.Web.Models
+@model IEnumerable<Media>
+
+@{
+    ViewData["Title"] = "Media Management";
+    var mediaType = ViewBag.MediaType ?? "All";
+}
+
+<section class="container section reveal">
+    <h1 class="mb-4">Media Management</h1>
+
+    <!-- Filter Tabs -->
+    <div class="mb-4">
+        <div class="btn-group" role="group">
+            <a asp-action="Index" class="btn @(mediaType == "All" ? "btn-brand" : "btn-outline-light")">All Media</a>
+            <a asp-action="Index" asp-route-type="Image" class="btn @(mediaType == "Image" ? "btn-brand" : "btn-outline-light")">Images</a>
+            <a asp-action="Index" asp-route-type="Video" class="btn @(mediaType == "Video" ? "btn-brand" : "btn-outline-light")">Videos</a>
+        </div>
+    </div>
+
+    <!-- Upload Card -->
+    <div class="card-glass frame glow p-4 mb-4">
+        <h2 class="h5 mb-3">Upload New Media</h2>
+        <form asp-action="Create" method="post" enctype="multipart/form-data">
+            @Html.AntiForgeryToken()
+
+            <div class="row">
+                <div class="col-md-8">
+                    <div class="mb-3">
+                        <label class="form-label">Select File (Images: JPG, PNG, GIF, WebP | Videos: MP4, WebM, AVI, MOV, MKV)</label>
+                        <input type="file" name="file" class="form-control" accept="image/*,video/*" required />
+                        <small class="text-muted d-block mt-1">Maximum file size: 100MB</small>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="mb-3">
+                        <label class="form-label">Description (Optional)</label>
+                        <input type="text" name="description" class="form-control" placeholder="e.g., Home page hero image" maxlength="500" />
+                    </div>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-brand">Upload Media</button>
+        </form>
+    </div>
+
+    <!-- Media Gallery -->
+    <div class="card-glass frame glow p-4">
+        <h2 class="h5 mb-3">Uploaded Media (@Model.Count())</h2>
+
+        @if (!Model.Any())
+        {
+            <div class="alert alert-info text-center py-4">
+                <p class="mb-0">No media files uploaded yet. Start by uploading an image or video above.</p>
+            </div>
+        }
+        else
+        {
+            <div class="row g-3">
+                @foreach (var media in Model)
+                {
+                    <div class="col-md-6 col-lg-4">
+                        <div class="card-glass p-3 h-100">
+                            <!-- Media Preview -->
+                            @if (media.MediaType == "Image")
+                            {
+                                <div class="mb-3 position-relative" style="height: 200px; overflow: hidden; border-radius: 8px;">
+                                    <img src="@media.FilePath" alt="@media.Description" class="img-fluid h-100 w-100 object-fit-cover" style="object-fit: cover;" />
+                                </div>
+                            }
+                            else
+                            {
+                                <div class="mb-3 position-relative" style="height: 200px; overflow: hidden; border-radius: 8px;">
+                                    <video class="h-100 w-100" style="object-fit: cover;" controls>
+                                        <source src="@media.FilePath" />
+                                        Your browser does not support the video tag.
+                                    </video>
+                                </div>
+                            }
+
+                            <!-- Media Info -->
+                            <div class="small">
+                                <p class="mb-2">
+                                    <strong>@media.FileName</strong><br />
+                                    <span class="badge badge-soft">@media.MediaType</span>
+                                    <span class="badge badge-soft">@(media.FileSizeBytes / (1024 * 1024))MB</span>
+                                </p>
+
+                                @if (!string.IsNullOrEmpty(media.Description))
+                                {
+                                    <p class="mb-2 text-muted">@media.Description</p>
+                                }
+
+                                <p class="mb-2 text-muted">
+                                    Uploaded: <em>@media.UploadedDate.ToLocalTime().ToString("dd MMM yyyy, HH:mm")</em>
+                                </p>
+
+                                <!-- File Path Copy -->
+                                <div class="mb-3">
+                                    <small class="text-muted d-block">File path:</small>
+                                    <code class="text-break" style="font-size: 0.75rem;">@media.FilePath</code>
+                                </div>
+                            </div>
+
+                            <!-- Actions -->
+                            <div class="d-flex gap-2 mt-3">
+                                <button type="button" class="btn btn-sm btn-outline-light flex-grow-1" onclick="copyToClipboard('@media.FilePath')">
+                                    Copy Path
+                                </button>
+                                <a asp-action="Delete" asp-route-id="@media.Id" class="btn btn-sm btn-outline-danger">
+                                    Delete
+                                </a>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+    </div>
+</section>
+
+@section Scripts {
+    <script>
+        function copyToClipboard(text) {
+            navigator.clipboard.writeText(text).then(() => {
+                alert('File path copied to clipboard!');
+            }).catch(() => {
+                alert('Failed to copy');
+            });
+        }
+    </script>
+}

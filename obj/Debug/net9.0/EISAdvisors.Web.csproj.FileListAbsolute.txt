@@ -442,6 +442,7 @@ D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\v0zgfp0y55-
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\yfc7ypekbg-{0}-mlv21k5csn-mlv21k5csn.gz
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\i12i9pkxo3-{0}-jsstrcbjng-jsstrcbjng.gz
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\flrvolrn2g-{0}-jfk4v1mrof-jfk4v1mrof.gz
-D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\1rajvl5f8l-{0}-4fjfh2s6rd-4fjfh2s6rd.gz
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\vwpkgmbutu-{0}-29yfnir1fw-29yfnir1fw.gz
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\swae.build.ex.cache
+D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\EISAdvisors.Web.sourcelink.json
+D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\1rajvl5f8l-{0}-yrcxu6gi70-yrcxu6gi70.gz

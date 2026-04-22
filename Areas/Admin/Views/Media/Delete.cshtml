@@ -1,0 +1,72 @@
+@using EISAdvisors.Web.Models
+@model Media
+
+@{
+    ViewData["Title"] = "Delete Media";
+}
+
+<section class="container section reveal">
+    <h1 class="mb-4">Delete Media</h1>
+
+    <div class="card-glass frame glow p-4 mb-4">
+        <h2 class="h5 mb-3">Are you sure you want to delete this media?</h2>
+
+        <div class="row g-4">
+            <!-- Preview -->
+            <div class="col-lg-6">
+                @if (Model.MediaType == "Image")
+                {
+                    <div style="border-radius: 8px; overflow: hidden;">
+                        <img src="@Model.FilePath" alt="@Model.Description" class="img-fluid w-100" />
+                    </div>
+                }
+                else
+                {
+                    <div style="border-radius: 8px; overflow: hidden;">
+                        <video src="@Model.FilePath" controls class="w-100" style="max-height: 300px;"></video>
+                    </div>
+                }
+            </div>
+
+            <!-- Details -->
+            <div class="col-lg-6">
+                <div class="card-glass p-3">
+                    <p class="mb-2">
+                        <strong>Filename:</strong><br />
+                        <code>@Model.FileName</code>
+                    </p>
+                    <p class="mb-2">
+                        <strong>Type:</strong><br />
+                        @Model.MediaType
+                    </p>
+                    <p class="mb-2">
+                        <strong>Size:</strong><br />
+                        @(Math.Round((decimal)Model.FileSizeBytes / 1024 / 1024, 2))MB
+                    </p>
+                    @if (!string.IsNullOrEmpty(Model.Description))
+                    {
+                        <p class="mb-2">
+                            <strong>Description:</strong><br />
+                            @Model.Description
+                        </p>
+                    }
+                    <p class="mb-0">
+                        <strong>Uploaded:</strong><br />
+                        @Model.UploadedDate.ToLocalTime().ToString("dd MMM yyyy, HH:mm")
+                    </p>
+                </div>
+
+                <div class="alert alert-warning mt-3">
+                    <strong>Warning:</strong> This action cannot be undone. The file will be permanently deleted from the server.
+                </div>
+
+                <form asp-action="Delete" method="post" class="mt-4">
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-danger">Delete</button>
+                        <a asp-action="Index" class="btn btn-outline-light">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>

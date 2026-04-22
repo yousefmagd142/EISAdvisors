@@ -1,0 +1,122 @@
+@{
+    ViewData["Title"] = "Media Library & Usage Guide";
+}
+
+<section class="container section reveal">
+    <h1 class="mb-4">Media Library & Usage Guide</h1>
+
+    <!-- How to Use Media -->
+    <div class="card-glass frame glow p-4 mb-4">
+        <h2 class="h5 mb-3">How to Use Uploaded Media</h2>
+
+        <div class="row g-4">
+            <!-- For Images -->
+            <div class="col-lg-6">
+                <h4 class="h6 mb-3">🖼️ Using Images in Views</h4>
+                <p class="text-muted">Copy the file path from the Media Manager and use it in your Razor views:</p>
+                <pre class="bg-900 p-3 rounded"><code>&lt;img src="@ViewBag.MediaPath" 
+     class="img-fluid w-100" 
+     alt="Description" /&gt;</code></pre>
+                <p class="small text-muted mt-2">
+                    Example: <code>~/media/images/abc123.jpg</code>
+                </p>
+            </div>
+
+            <!-- For Videos -->
+            <div class="col-lg-6">
+                <h4 class="h6 mb-3">🎬 Using Videos in Views</h4>
+                <p class="text-muted">For local video files, use the video tag:</p>
+                <pre class="bg-900 p-3 rounded"><code>&lt;video src="@ViewBag.VideoPath"
+        controls autoplay muted loop&gt;
+&lt;/video&gt;</code></pre>
+                <p class="small text-muted mt-2">
+                    Example: <code>~/media/videos/video123.mp4</code>
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Links -->
+    <div class="card-glass frame glow p-4 mb-4">
+        <h2 class="h5 mb-3">Quick Access</h2>
+
+        <div class="row g-3">
+            <div class="col-md-6">
+                <h4 class="h6 mb-2">Media Management</h4>
+                <a asp-area="Admin" asp-controller="Media" asp-action="Index" class="btn btn-brand btn-sm">
+                    View All Media
+                </a>
+                <a asp-area="Admin" asp-controller="Media" asp-action="Create" class="btn btn-brand btn-sm">
+                    Upload New Media
+                </a>
+            </div>
+            <div class="col-md-6">
+                <h4 class="h6 mb-2">By Type</h4>
+                <a asp-area="Admin" asp-controller="Media" asp-action="Index" asp-route-type="Image" class="btn btn-outline-light btn-sm">
+                    Images
+                </a>
+                <a asp-area="Admin" asp-controller="Media" asp-action="Index" asp-route-type="Video" class="btn btn-outline-light btn-sm">
+                    Videos
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Current Media Paths Reference -->
+    <div class="card-glass frame glow p-4">
+        <h2 class="h5 mb-3">📝 Current Media Locations</h2>
+
+        <div class="table-responsive">
+            <table class="table table-dark table-sm mb-0">
+                <thead>
+                    <tr>
+                        <th>Location</th>
+                        <th>Purpose</th>
+                        <th>Path Format</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>Hero Section</strong></td>
+                        <td>Home page hero video</td>
+                        <td><code>~/media/videos/</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Services Page</strong></td>
+                        <td>Service showcase images</td>
+                        <td><code>~/media/images/</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Operations Page</strong></td>
+                        <td>Section videos</td>
+                        <td><code>~/media/videos/</code></td>
+                    </tr>
+                    <tr>
+                        <td><strong>Media Showcase</strong></td>
+                        <td>Featured videos grid</td>
+                        <td><code>~/media/videos/</code></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="alert alert-info mt-3">
+            <strong>💡 Tip:</strong> Upload your media through the admin dashboard, copy the file path, and paste it into your view files. Each uploaded file gets a unique filename to prevent conflicts.
+        </div>
+    </div>
+</section>
+
+<style>
+    .bg-900 {
+        background: var(--bg-900);
+        color: #a1e8ff;
+        font-family: 'Courier New', monospace;
+        font-size: 0.85rem;
+        overflow-x: auto;
+    }
+
+    pre code {
+        word-wrap: break-word;
+        white-space: pre-wrap;
+    }
+</style>

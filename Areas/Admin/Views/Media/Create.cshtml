@@ -1,0 +1,56 @@
+@using EISAdvisors.Web.Models
+@model Media
+
+@{
+    ViewData["Title"] = "Upload Media";
+}
+
+<section class="container section reveal">
+    <h1 class="mb-4">Upload Media</h1>
+
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card-glass frame glow p-4">
+                <form asp-action="Create" method="post" enctype="multipart/form-data">
+                    @Html.AntiForgeryToken()
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Select File</label>
+                        <div class="input-group">
+                            <input type="file" name="file" class="form-control" accept="image/*,video/*" required />
+                        </div>
+                        <small class="text-muted d-block mt-2">
+                            <strong>Supported image formats:</strong> JPG, JPEG, PNG, GIF, WebP<br />
+                            <strong>Supported video formats:</strong> MP4, WebM, AVI, MOV, MKV<br />
+                            <strong>Maximum file size:</strong> 100MB
+                        </small>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label fw-bold">Description (Optional)</label>
+                        <textarea name="description" class="form-control" rows="3" placeholder="Add a brief description for this media file" maxlength="500"></textarea>
+                        <small class="text-muted">This helps you remember where and when this file was used.</small>
+                    </div>
+
+                    <div class="d-flex gap-2">
+                        <button type="submit" class="btn btn-brand">Upload Media</button>
+                        <a asp-action="Index" class="btn btn-outline-light">Cancel</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card-glass frame glow p-4">
+                <h3 class="h6 mb-3">📋 Tips for Best Results</h3>
+                <ul class="small text-muted">
+                    <li class="mb-2"><strong>Images:</strong> Use high-quality images at least 1200x800px for best appearance</li>
+                    <li class="mb-2"><strong>Videos:</strong> MP4 format is recommended for best browser compatibility</li>
+                    <li class="mb-2"><strong>Compression:</strong> Compress files before uploading for faster loading</li>
+                    <li class="mb-2"><strong>Naming:</strong> Use descriptive filenames</li>
+                    <li><strong>Organization:</strong> Add descriptions to remember file purposes</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>

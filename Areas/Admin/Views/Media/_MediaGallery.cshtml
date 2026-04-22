@@ -1,0 +1,98 @@
+@using EISAdvisors.Web.Models
+@model IEnumerable<Media>
+
+<div class="media-gallery">
+    @if (!Model.Any())
+    {
+        <div class="alert alert-info text-center py-4">
+            <p class="mb-0">No media available. Upload files to get started.</p>
+        </div>
+    }
+    else
+    {
+        <div class="row g-3">
+            @foreach (var media in Model)
+            {
+                <div class="col-md-6 col-lg-4">
+                    <div class="media-item card-glass p-3">
+                        <!-- Thumbnail -->
+                        <div class="media-thumbnail mb-3 position-relative" style="height: 180px; border-radius: 8px; overflow: hidden;">
+                            @if (media.MediaType == "Image")
+                            {
+                                <img src="@media.FilePath" alt="@media.Description" class="img-fluid h-100 w-100" style="object-fit: cover;" />
+                            }
+                            else
+                            {
+                                <video class="h-100 w-100" style="object-fit: cover;">
+                                    <source src="@media.FilePath" />
+                                </video>
+                            }
+                        </div>
+
+                        <!-- Details -->
+                        <div class="small">
+                            <p class="mb-2">
+                                <strong>@media.FileName</strong>
+                            </p>
+                            <p class="mb-2">
+                                <span class="badge badge-soft">@media.MediaType</span>
+                                <span class="badge badge-soft">@(Math.Round((decimal)media.FileSizeBytes / 1024 / 1024, 2))MB</span>
+                            </p>
+                            @if (!string.IsNullOrEmpty(media.Description))
+                            {
+                                <p class="text-muted mb-2">@media.Description</p>
+                            }
+                        </div>
+
+                        <!-- Copy Action -->
+                        <button type="button" class="btn btn-sm btn-outline-light w-100 mt-3" 
+                                onclick="copyMediaPath('@media.FilePath')">
+                            Copy Path to Use
+                        </button>
+                    </div>
+                </div>
+            }
+        </div>
+    }
+</div>
+
+<style>
+    .media-item {
+        transition: transform 0.3s ease, box-shadow 0.3s ease;
+    }
+
+    .media-item:hover {
+        transform: translateY(-4px);
+    }
+
+    .media-thumbnail {
+        background: linear-gradient(135deg, rgba(0, 212, 255, 0.1) 0%, rgba(0, 150, 255, 0.1) 100%);
+    }
+
+    .media-thumbnail img,
+    .media-thumbnail video {
+        cursor: pointer;
+    }
+</style>
+
+<script>
+    function copyMediaPath(path) {
+        navigator.clipboard.writeText(path).then(() => {
+            showNotification('Path copied to clipboard!');
+        }).catch(err => {
+            console.error('Failed to copy:', err);
+        });
+    }
+
+    function showNotification(message) {
+        const notification = document.createElement('div');
+        notification.className = 'alert alert-success position-fixed bottom-0 end-0 m-3';
+        notification.textContent = message;
+        notification.style.zIndex = '9999';
+        document.body.appendChild(notification);
+
+        setTimeout(() => {
+            notification.remove();
+        }, 3000);
+    }
+</script>

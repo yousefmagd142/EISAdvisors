@@ -1,0 +1,28 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using EISAdvisors.Web.Services;
+
+namespace EISAdvisors.Web.Controllers
+{
+    public class PagesController : Controller
+    {
+        private readonly IMediaService _mediaService;
+
+        public PagesController(IMediaService mediaService)
+        {
+            _mediaService = mediaService;
+        }
+
+        public IActionResult Profile() => View();
+        public IActionResult Training() => View();
+        public IActionResult Consulting() => View();
+
+        public async Task<IActionResult> Operations()
+        {
+            ViewBag.OperationsVideo = await _mediaService.GetPageMediaPathAsync("Operations", "SectionVideo");
+            return View();
+        }
+
+        public IActionResult HR() => View();
+        public IActionResult Finance() => View();
+        public IActionResult IT() => View();
+    }

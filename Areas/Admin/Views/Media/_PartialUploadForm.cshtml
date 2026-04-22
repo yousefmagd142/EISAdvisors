@@ -1,0 +1,87 @@
+@model EISAdvisors.Web.Models.Media
+
+<form asp-area="Admin" asp-controller="Media" asp-action="Create" method="post" enctype="multipart/form-data" class="media-upload-form">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Select File</label>
+        <div class="input-group">
+            <input type="file" name="file" class="form-control" accept="image/*,video/*" required id="mediaFile" />
+            <button class="btn btn-brand" type="submit" id="uploadBtn">Upload</button>
+        </div>
+        <small class="text-muted d-block mt-1">
+            <strong>Images:</strong> JPG, PNG, GIF, WebP (Max 100MB)<br />
+            <strong>Videos:</strong> MP4, WebM, AVI, MOV, MKV (Max 100MB)
+        </small>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Description (Optional)</label>
+        <input type="text" name="description" class="form-control" placeholder="Brief description of this media" maxlength="500" />
+    </div>
+
+    <div id="uploadProgress" class="d-none">
+        <div class="progress">
+            <div class="progress-bar progress-bar-striped progress-bar-animated" id="progressBar" role="progressbar" style="width: 0%"></div>
+        </div>
+    </div>
+</form>
+
+<style>
+    .media-upload-form {
+        border: 2px dashed rgba(255, 255, 255, 0.3);
+        padding: 1.5rem;
+        border-radius: 8px;
+        transition: all 0.3s ease;
+    }
+
+    .media-upload-form:hover {
+        border-color: rgba(255, 255, 255, 0.6);
+        background-color: rgba(255, 255, 255, 0.05);
+    }
+
+    .media-upload-form.drag-over {
+        border-color: #00d4ff;
+        background-color: rgba(0, 212, 255, 0.1);
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const form = document.querySelector('.media-upload-form');
+        const fileInput = document.getElementById('mediaFile');
+        const uploadBtn = document.getElementById('uploadBtn');
+        const progressDiv = document.getElementById('uploadProgress');
+        const progressBar = document.getElementById('progressBar');
+
+        // Drag and drop support
+        if (form) {
+            form.addEventListener('dragover', (e) => {
+                e.preventDefault();
+                form.classList.add('drag-over');
+            });
+
+            form.addEventListener('dragleave', () => {
+                form.classList.remove('drag-over');
+            });
+
+            form.addEventListener('drop', (e) => {
+                e.preventDefault();
+                form.classList.remove('drag-over');
+                const files = e.dataTransfer.files;
+                if (files.length > 0) {
+                    fileInput.files = files;
+                }
+            });
+        }
+
+        // File selection feedback
+        if (fileInput) {
+            fileInput.addEventListener('change', function() {
+                if (this.files.length > 0) {
+                    uploadBtn.textContent = `Upload (${this.files[0].name})`;
+                }
+            });
+        }
+    });
+</script>

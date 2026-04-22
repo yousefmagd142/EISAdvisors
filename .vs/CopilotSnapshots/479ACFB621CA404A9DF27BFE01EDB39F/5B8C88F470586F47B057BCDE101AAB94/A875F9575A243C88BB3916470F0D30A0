@@ -1,0 +1,71 @@
+﻿@{ ViewData["Title"] = "Services"; }
+<section class="bg-aurora noise section reveal">
+    <div class="container">
+        <h1 class="mb-4">Our Services</h1>
+
+        <!-- Services Cards -->
+        <div class="row g-4 mb-4">
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card-glass frame glow p-4 hover-lift h-100" data-tilt>
+                    <h3 class="h5">Advisory</h3>
+                    <p>
+                        Strategy, operating model, governance and KPIs
+                        to translate vision into execution.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card-glass frame glow p-4 hover-lift h-100" data-tilt>
+                    <h3 class="h5">Operations</h3>
+                    <p>
+                        Process redesign, SOPs, SLAs, quality and analytics
+                        for service excellence.
+                    </p>
+                </div>
+            </div>
+
+            <div class="col-12 col-md-6 col-lg-4">
+                <div class="card-glass frame glow p-4 hover-lift h-100" data-tilt>
+                    <h3 class="h5">Training</h3>
+                    <p>
+                        Role-based programs, ToT, and coaching
+                        with measurable performance outcomes.
+                    </p>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Engagement Models + Image -->
+        <div class="row g-4 align-items-stretch">
+
+            <!-- Text Card -->
+            <div class="col-12 col-lg-6">
+                <div class="card-glass frame glow p-4 h-100">
+                    <h3 class="h6">Engagement Models</h3>
+                    <ul class="mb-0">
+                        <li>Fixed-scope projects with defined deliverables</li>
+                        <li>Time &amp; Materials for flexible advisory</li>
+                        <li>Monthly retainers for ongoing PMO/Excellence support</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Image -->
+            <div class="col-12 col-lg-6">
+                <div class="media-tile frame glow hover-lift h-100" data-tilt>
+                    @{
+                        var serviceImage = ViewBag.ServiceImage ?? "~/media/images/istockphoto-514104812-612x612.jpg";
+                    }
+                    <img class="kenburns img-fluid h-100 w-100 object-fit-cover"
+                         src="@serviceImage"
+                         alt="Services" />
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+

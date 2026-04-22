@@ -1,0 +1,145 @@
+﻿@using EISAdvisors.Web.Models
+@{ 
+  ViewData["Title"] = "Admin Dashboard";
+  var stats = (dynamic)ViewBag.Stats;
+  var videos = (IEnumerable<Video>)ViewBag.Videos;
+  var latest = (IEnumerable<EISAdvisors.Web.Models.ContactMessage>)ViewBag.LatestMessages;
+}
+<section class="container section reveal">
+  <h1 class="mb-4">Dashboard</h1>
+
+  <div class="row g-3 mb-4">
+    <div class="col-md-4">
+      <div class="card-glass frame glow p-3 text-center">
+        <div class="display-6 fw-bold">@stats.Videos</div>
+        <div class="text-muted">Total Videos</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-glass frame glow p-3 text-center">
+        <div class="display-6 fw-bold">@stats.Featured</div>
+        <div class="text-muted">Featured on Home</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-glass frame glow p-3 text-center">
+        <div class="display-6 fw-bold">@stats.Messages</div>
+        <div class="text-muted">Contact Messages</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-glass frame glow p-3 text-center">
+        <div class="display-6 fw-bold">@stats.MediaFiles</div>
+        <div class="text-muted">Total Media Files</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-glass frame glow p-3 text-center">
+        <div class="display-6 fw-bold">@stats.Images</div>
+        <div class="text-muted">Images</div>
+      </div>
+    </div>
+    <div class="col-md-4">
+      <div class="card-glass frame glow p-3 text-center">
+        <div class="display-6 fw-bold">@stats.MediaVideos</div>
+        <div class="text-muted">Media Videos</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4">
+    <!-- Quick Add Featured Video -->
+    <div class="col-lg-5">
+      <div class="card-glass frame glow p-3 h-100">
+        <h2 class="h5 mb-3">Quick add video</h2>
+        <form asp-area="Admin" asp-controller="Videos" asp-action="Create" method="post">
+          <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+          <div class="mb-2">
+            <label class="form-label">Title</label>
+            <input name="Title" class="form-control" required maxlength="120"/>
+          </div>
+          <div class="mb-2">
+            <label class="form-label">YouTube URL</label>
+            <input name="YouTubeUrl" class="form-control" placeholder="https://www.youtube.com/watch?v=..." required/>
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <label class="form-label">Display Order</label>
+              <input name="DisplayOrder" type="number" class="form-control" value="1" />
+            </div>
+            <div class="col-6 d-flex align-items-end">
+              <div class="form-check form-switch">
+                <input class="form-check-input" type="checkbox" name="IsPublished" checked>
+                <label class="form-check-label">Featured (published)</label>
+              </div>
+            </div>
+          </div>
+          <button class="btn btn-brand mt-3">Add to Featured</button>
+          <small class="text-muted d-block mt-2">
+            Home shows the first <strong>4</strong> published videos ordered by <em>Display Order</em>.
+          </small>
+        </form>
+      </div>
+    </div>
+
+    <!-- Latest Messages -->
+    <div class="col-lg-7">
+      <div class="card-glass frame glow p-3 h-100">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h5 mb-0">Latest messages</h2>
+          <a class="btn btn-outline-light btn-sm" asp-area="Admin" asp-controller="Messages" asp-action="Index">View all</a>
+        </div>
+        <div class="table-responsive">
+          <table class="table table-dark table-striped align-middle mb-0">
+            <thead><tr><th>Name</th><th>Email</th><th>Subject</th><th>Date</th><th></th></tr></thead>
+            <tbody>
+            @foreach (var m in latest)
+            {
+              <tr>
+                <td>@m.Name</td>
+                <td><a href="mailto:@m.Email">@m.Email</a></td>
+                <td class="text-truncate" style="max-width:260px">@m.Subject</td>
+                <td>@m.CreatedAt.ToLocalTime().ToString("dd MMM, HH:mm")</td>
+                <td class="text-end">
+                  <a class="btn btn-sm btn-outline-light" asp-area="Admin" asp-controller="Messages" asp-action="Details" asp-route-id="@m.Id">Open</a>
+                </td>
+              </tr>
+            }
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Featured & All Videos -->
+  <div class="card-glass frame glow p-3 mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-2">
+      <h2 class="h5 mb-0">Videos (featured = published)</h2>
+      <a class="btn btn-outline-light btn-sm" asp-area="Admin" asp-controller="Videos" asp-action="Index">Manage</a>
+    </div>
+    <div class="table-responsive">
+      <table class="table table-dark table-striped align-middle mb-0">
+        <thead>
+          <tr><th>Order</th><th>Title</th><th>URL</th><th>Featured</th><th></th></tr>
+        </thead>
+        <tbody>
+          @foreach (var v in videos)
+          {
+            <tr>
+              <td style="width:80px">@v.DisplayOrder</td>
+              <td>@v.Title</td>
+              <td class="text-truncate" style="max-width:420px">@v.YouTubeUrl</td>
+              <td style="width:100px">@((v.IsPublished) ? "Yes" : "No")</td>
+              <td class="text-end" style="width:200px">
+                <a class="btn btn-sm btn-outline-light" asp-area="Admin" asp-controller="Videos" asp-action="Edit" asp-route-id="@v.Id">Edit</a>
+                <a class="btn btn-sm btn-outline-danger" asp-area="Admin" asp-controller="Videos" asp-action="Delete" asp-route-id="@v.Id">Delete</a>
+              </td>
+            </tr>
+          }
+        </tbody>
+      </table>
+    </div>
+    <small class="text-muted">Homepage takes the first <strong>4</strong> items where <em>Featured</em> = Yes.</small>
+  </div>
+</section>

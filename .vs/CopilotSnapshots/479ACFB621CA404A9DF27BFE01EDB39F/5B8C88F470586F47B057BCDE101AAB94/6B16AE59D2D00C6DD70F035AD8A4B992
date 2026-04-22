@@ -1,0 +1,42 @@
+﻿using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore;
+using EISAdvisors.Web.Data;
+using EISAdvisors.Web.Services;
+
+namespace EISAdvisors.Web.Controllers
+{
+    public class HomeController : Controller
+    {
+        private readonly ApplicationDbContext _db;
+        private readonly IMediaService _mediaService;
+
+        public HomeController(ApplicationDbContext db, IMediaService mediaService) 
+        {
+            _db = db;
+            _mediaService = mediaService;
+        }
+
+        public async Task<IActionResult> Index()
+        {
+            var videos = await _db.Videos.Where(v => v.IsPublished).OrderBy(v => v.DisplayOrder).Take(4).ToListAsync();
+
+            // Get dynamic media paths
+            ViewBag.HeroVideoPath = await _mediaService.GetPageMediaPathAsync("Home", "HeroVideo");
+            ViewBag.MediaShowcase1 = await _mediaService.GetPageMediaPathAsync("Home", "MediaShowcase1");
+            ViewBag.MediaShowcase2 = await _mediaService.GetPageMediaPathAsync("Home", "MediaShowcase2");
+            ViewBag.MediaShowcase3 = await _mediaService.GetPageMediaPathAsync("Home", "MediaShowcase3");
+            ViewBag.MediaShowcase4 = await _mediaService.GetPageMediaPathAsync("Home", "MediaShowcase4");
+
+            return View(videos);
+        }
+
+        public async Task<IActionResult> About() => View();
+
+        public async Task<IActionResult> Services()
+        {
+            // Get dynamic media paths
+            ViewBag.ServiceImage = await _mediaService.GetPageMediaPathAsync("Services", "ServiceImage");
+            return View();
+        }
+    }
+}
