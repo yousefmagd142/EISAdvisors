@@ -1,7 +1,18 @@
 {
   "Version": 1,
   "WorkspaceRootPath": "D:\\EISAdvisors-master\\EISAdvisors-master\\",
-  "Documents": [],
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{EEAC752E-EAA8-7780-D3B8-6D6FE86C0168}|EISAdvisors.Web.csproj|d:\\eisadvisors-master\\eisadvisors-master\\views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{EEAC752E-EAA8-7780-D3B8-6D6FE86C0168}|EISAdvisors.Web.csproj|solutionrelative:views\\shared\\_loginpartial.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Yousef.aboelmagd\\.copilot\\plans\\plan-user-friendly-media-replacement-system.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownSecurePreview"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{A2FE74E1-B743-11D0-AE1A-00A0C90FFFC3}|\u003CMiscFiles\u003E|C:\\Users\\Yousef.aboelmagd\\.copilot\\plans\\plan-media-management-dashboard-feature.md||{EFC0BB08-EA7D-40C6-A696-C870411A895B}|MarkdownSecurePreview"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
@@ -9,11 +20,44 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": -1,
+          "SelectedChildIndex": 3,
           "Children": [
             {
               "$type": "Bookmark",
               "Name": "ST:0:0:{aa2115a1-9712-457b-9047-dbb71ca2cdd2}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "plan-user-friendly-media-replacement-system.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\Yousef.aboelmagd\\.copilot\\plans\\plan-user-friendly-media-replacement-system.md",
+              "ToolTip": "C:\\Users\\Yousef.aboelmagd\\.copilot\\plans\\plan-user-friendly-media-replacement-system.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-08-02T10:53:28.66Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "plan-media-management-dashboard-feature.md [Preview]",
+              "DocumentMoniker": "C:\\Users\\Yousef.aboelmagd\\.copilot\\plans\\plan-media-management-dashboard-feature.md",
+              "ToolTip": "C:\\Users\\Yousef.aboelmagd\\.copilot\\plans\\plan-media-management-dashboard-feature.md [Preview]",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001818|",
+              "WhenOpened": "2026-08-02T10:53:28.397Z",
+              "EditorCaption": " [Preview]"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "_LoginPartial.cshtml",
+              "DocumentMoniker": "D:\\EISAdvisors-master\\EISAdvisors-master\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\_LoginPartial.cshtml",
+              "ToolTip": "D:\\EISAdvisors-master\\EISAdvisors-master\\Views\\Shared\\_LoginPartial.cshtml",
+              "RelativeToolTip": "Views\\Shared\\_LoginPartial.cshtml",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAoAAAAZAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-08-02T10:45:12.777Z",
+              "EditorCaption": ""
             }
           ]
         }

@@ -15,7 +15,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("EISAdvisors.Web")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Release")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+731920ca43fb88f56133382ab3ff7585fa6cd6c6")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+0cb7bed1df1fecaf85ad55b3a3a584ef288bb3b9")]
 [assembly: System.Reflection.AssemblyProductAttribute("EISAdvisors.Web")]
 [assembly: System.Reflection.AssemblyTitleAttribute("EISAdvisors.Web")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
