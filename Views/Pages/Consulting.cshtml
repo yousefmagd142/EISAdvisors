@@ -1,39 +1,38 @@
+@model EISAdvisors.Web.Services.PageContentViewModel
 @{ ViewData["Title"] = "Consulting Services"; }
 <section class="bg-aurora noise section reveal">
   <div class="container">
     <div class="row g-4">
       <div class="col-lg-5 order-lg-2">
         <div class="media-tile frame glow hover-lift" data-tilt>
-          <img class="kenburns" src="~/media/images/istockphoto-1000060742-612x612.jpg" alt="Consulting"/>
+          <img class="kenburns" src="@Model.ImageUrl("Media")" alt="Consulting"/>
         </div>
       </div>
       <div class="col-lg-7 order-lg-1">
         <div class="card-glass frame glow p-4" data-tilt>
-          <h1 class="mb-3">Consulting Services</h1>
+          <h1 class="mb-3">@Model.Text("Hero","Title")</h1>
           <div class="grid-2">
             <ul>
-              <li>Strategy &amp; Target Operating Model</li>
-              <li>Organization design, roles &amp; RACI</li>
-              <li>PMO setup &amp; portfolio governance</li>
-              <li>Finance: budgeting, costing &amp; performance</li>
-              <li>Digital &amp; data enablement; AI use-case design</li>
+              @foreach (var i in Model.Items("ListA"))
+              {
+                <li>@Model.Text("ListA","Text",i)</li>
+              }
             </ul>
             <ul>
-              <li>Policy, procedures &amp; internal controls</li>
-              <li>Customer experience &amp; service design</li>
-              <li>Risk, quality, and compliance frameworks</li>
-              <li>Change management &amp; communication</li>
-              <li>Capability building (ToT &amp; coaching)</li>
+              @foreach (var i in Model.Items("ListB"))
+              {
+                <li>@Model.Text("ListB","Text",i)</li>
+              }
             </ul>
           </div>
 
           <hr class="my-3"/>
-          <h3 class="h6">How we engage</h3>
+          <h3 class="h6">@Model.Text("EngageHeading","Title")</h3>
           <ol class="mb-0">
-            <li><strong>Discover:</strong> interviews, data &amp; process walk-throughs</li>
-            <li><strong>Design:</strong> options, business case &amp; target model</li>
-            <li><strong>Deliver:</strong> pilots, dashboards, SOPs &amp; training</li>
-            <li><strong>Develop:</strong> coaching and governance to sustain results</li>
+            @foreach (var i in Model.Items("EngageSteps"))
+            {
+              <li>@Model.Html("EngageSteps","Text",i)</li>
+            }
           </ol>
         </div>
       </div>

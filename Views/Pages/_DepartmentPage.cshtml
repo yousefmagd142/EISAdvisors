@@ -1,0 +1,74 @@
+@model EISAdvisors.Web.Services.PageContentViewModel
+@{ var c = Model; }
+<section class="bg-aurora noise section reveal">
+  <div class="container">
+    <div class="row g-4 align-items-stretch">
+      <div class="col-lg-7">
+        <div class="card-glass frame glow p-4 h-100" data-tilt>
+          <h1 class="mb-3">@c.Text("Hero","Title")</h1>
+          <p class="lead">@c.Text("Hero","Lead")</p>
+          <div class="row g-3">
+            <div class="col-md-6">
+              <ul class="mb-0">
+                @foreach (var i in c.Items("ListA"))
+                {
+                  <li>@c.Text("ListA","Text",i)</li>
+                }
+              </ul>
+            </div>
+            <div class="col-md-6">
+              <ul class="mb-0">
+                @foreach (var i in c.Items("ListB"))
+                {
+                  <li>@c.Text("ListB","Text",i)</li>
+                }
+              </ul>
+            </div>
+          </div>
+
+          <hr class="my-4"/>
+          <h3 class="h5">@c.Text("DeliverablesHeading","Title")</h3>
+          <ul class="mb-0">
+            @foreach (var i in c.Items("Deliverables"))
+            {
+              <li>@c.Html("Deliverables","Text",i)</li>
+            }
+          </ul>
+
+          <div class="mt-4 d-flex flex-wrap gap-3">
+            @foreach (var i in c.Items("Stats"))
+            {
+              <div class="card-glass p-3 rounded-3">
+                <div class="h2 mb-0 fw-bold">@c.Text("Stats","Number",i)</div><small class="text-muted">@c.Text("Stats","Caption",i)</small>
+              </div>
+            }
+          </div>
+        </div>
+      </div>
+
+      <div class="col-lg-5">
+        <div class="media-tile frame glow hover-lift h-100" data-tilt>
+          <video class="w-100" src="@c.VideoUrl("Media")" autoplay muted loop playsinline></video>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section reveal">
+    <div class="container">
+        <div class="row g-4">
+
+            @foreach (var i in c.Items("Process"))
+            {
+                <div class="col-12 col-md-6 col-lg-4">
+                    <div class="card-glass frame glow p-4 hover-lift h-100" data-tilt>
+                        <h3 class="h5">@c.Text("Process","Title",i)</h3>
+                        <p>@c.Text("Process","Text",i)</p>
+                    </div>
+                </div>
+            }
+
+        </div>
+    </div>
+</section>

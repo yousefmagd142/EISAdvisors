@@ -1,0 +1,5 @@
+/* Loaded only when dir="rtl" (see _Layout.cshtml) — flips the few physical-direction rules in site.css. */
+.site-footer a{margin-right:0;margin-left:1rem}
+.skip-link{left:auto;right:-9999px}
+.skip-link:focus{left:auto;right:1rem}
+.yt-overlay span{margin-left:0;margin-right:.6rem}

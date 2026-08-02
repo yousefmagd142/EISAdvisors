@@ -19,12 +19,12 @@
                         <div class="media-thumbnail mb-3 position-relative" style="height: 180px; border-radius: 8px; overflow: hidden;">
                             @if (media.MediaType == "Image")
                             {
-                                <img src="@media.FilePath" alt="@media.Description" class="img-fluid h-100 w-100" style="object-fit: cover;" />
+                                <img src="@media.ResolvedPath" alt="@media.Description" class="img-fluid h-100 w-100" style="object-fit: cover;" />
                             }
                             else
                             {
                                 <video class="h-100 w-100" style="object-fit: cover;">
-                                    <source src="@media.FilePath" />
+                                    <source src="@media.ResolvedPath" />
                                 </video>
                             }
                         </div>

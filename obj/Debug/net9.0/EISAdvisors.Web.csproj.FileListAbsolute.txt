@@ -371,7 +371,6 @@ D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\staticwebassets.build.
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\staticwebassets.build.json.cache
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\staticwebassets.development.json
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\staticwebassets.build.endpoints.json
-D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\EISAdvis.5AA52FA7.Up2Date
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\EISAdvisors.Web.dll
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\refint\EISAdvisors.Web.dll
@@ -445,4 +444,6 @@ D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\flrvolrn2g-
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\vwpkgmbutu-{0}-29yfnir1fw-29yfnir1fw.gz
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\swae.build.ex.cache
 D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\EISAdvisors.Web.sourcelink.json
-D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\1rajvl5f8l-{0}-yrcxu6gi70-yrcxu6gi70.gz
+D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\m3m4x8i2xv-{0}-3wqjgugkbj-3wqjgugkbj.gz
+D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\compressed\1rajvl5f8l-{0}-kv99fran69-kv99fran69.gz
+D:\EISAdvisors-master\EISAdvisors-master\obj\Debug\net9.0\staticwebassets.upToDateCheck.txt

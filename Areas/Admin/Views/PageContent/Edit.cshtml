@@ -1,0 +1,131 @@
+@model EISAdvisors.Web.Areas.Admin.Models.PageContentEditViewModel
+@using EISAdvisors.Web.Models
+@{
+    ViewData["Title"] = $"Edit Content — {Model.PageKey}";
+}
+@functions {
+    string Humanize(string s) => System.Text.RegularExpressions.Regex.Replace(s, "(?<!^)([A-Z])", " $1");
+    string ResolveAppPath(string path) => path.StartsWith("~/") ? path[1..] : path;
+}
+
+<section class="container section reveal">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="mb-0">@Model.PageKey — Page Content</h1>
+        <a class="btn btn-outline-light btn-sm" asp-action="Index">Back to pages</a>
+    </div>
+
+    @if (TempData["Success"] is string ok) { <div class="alert alert-success">@ok</div> }
+    @if (TempData["Error"] is string err) { <div class="alert alert-danger">@err</div> }
+
+    @foreach (var section in Model.Sections)
+    {
+        var textFields = section.Items.SelectMany(i => i.Fields.Where(f => f.ContentType is PageContentType.Text or PageContentType.Html or PageContentType.Url)).ToList();
+        var mediaItems = section.Items.Where(i => i.Fields.Any(f => f.ContentType is PageContentType.Image or PageContentType.Video)).ToList();
+
+        <div class="card-glass frame glow p-4 mb-4">
+            <h2 class="h5 mb-3">@Humanize(section.SectionKey)</h2>
+
+            @if (textFields.Any())
+            {
+                <form asp-action="Save" method="post" class="mb-3">
+                    @Html.AntiForgeryToken()
+                    <input type="hidden" name="pageKey" value="@Model.PageKey" />
+                    @{ int idx = 0; }
+                    @foreach (var item in section.Items)
+                    {
+                        var itemTextFields = item.Fields.Where(f => f.ContentType is PageContentType.Text or PageContentType.Html or PageContentType.Url).ToList();
+                        if (!itemTextFields.Any()) { continue; }
+                        <div class="border-bottom border-secondary-subtle pb-3 mb-3">
+                            @if (section.Repeatable)
+                            {
+                                <div class="small text-muted mb-2">Item #@(item.ItemIndex + 1)</div>
+                            }
+                            @foreach (var field in itemTextFields)
+                            {
+                                <input type="hidden" name="Fields[@idx].Id" value="@field.Id" />
+                                <div class="mb-2">
+                                    <label class="form-label small text-muted mb-1">@field.Label</label>
+                                    @if (field.ContentType == PageContentType.Url)
+                                    {
+                                        <input type="text" name="Fields[@idx].ValueEn" class="form-control" value="@field.ValueEn" />
+                                    }
+                                    else
+                                    {
+                                        <div class="row g-2">
+                                            <div class="col-md-6">
+                                                <small class="text-muted">EN</small>
+                                                <textarea name="Fields[@idx].ValueEn" class="form-control" rows="2">@field.ValueEn</textarea>
+                                            </div>
+                                            <div class="col-md-6">
+                                                <small class="text-muted">AR</small>
+                                                <textarea name="Fields[@idx].ValueAr" class="form-control" dir="rtl" rows="2">@field.ValueAr</textarea>
+                                            </div>
+                                        </div>
+                                    }
+                                </div>
+                                idx++;
+                            }
+                        </div>
+                    }
+                    <button type="submit" class="btn btn-brand btn-sm">Save</button>
+                </form>
+            }
+
+            @foreach (var item in mediaItems)
+            {
+                @foreach (var field in item.Fields.Where(f => f.ContentType is PageContentType.Image or PageContentType.Video))
+                {
+                    var previewUrl = ResolveAppPath(field.Media != null ? field.Media.FilePath : field.ValueEn);
+                    <div class="card-glass p-3 mb-3">
+                        <div class="small text-muted mb-2">
+                            @field.Label @(section.Repeatable ? $"(item #{item.ItemIndex + 1})" : "")
+                        </div>
+                        <div class="row g-3 align-items-center">
+                            <div class="col-md-4">
+                                @if (field.ContentType == PageContentType.Image)
+                                {
+                                    <img src="@previewUrl" class="img-fluid rounded" style="max-height:120px;object-fit:cover" alt="@field.Label" />
+                                }
+                                else
+                                {
+                                    <video src="@previewUrl" class="w-100 rounded" style="max-height:120px" controls muted></video>
+                                }
+                            </div>
+                            <div class="col-md-8">
+                                <form asp-action="UploadMedia" method="post" enctype="multipart/form-data" class="d-flex gap-2">
+                                    @Html.AntiForgeryToken()
+                                    <input type="hidden" name="fieldId" value="@field.Id" />
+                                    <input type="file" name="file" class="form-control" accept="@(field.ContentType == PageContentType.Image ? "image/*" : "video/*")" required />
+                                    <button type="submit" class="btn btn-outline-light btn-sm text-nowrap">Upload</button>
+                                </form>
+                                <div class="small text-muted mt-2 text-break">@previewUrl</div>
+                            </div>
+                        </div>
+                    </div>
+                }
+            }
+
+            @if (section.Repeatable)
+            {
+                <div class="d-flex flex-wrap gap-2 mt-2">
+                    @foreach (var item in section.Items)
+                    {
+                        <form asp-action="DeleteItem" method="post" onsubmit="return confirm('Delete this item?');">
+                            @Html.AntiForgeryToken()
+                            <input type="hidden" name="pageKey" value="@Model.PageKey" />
+                            <input type="hidden" name="sectionKey" value="@(section.SectionKey)" />
+                            <input type="hidden" name="itemIndex" value="@item.ItemIndex" />
+                            <button type="submit" class="btn btn-outline-danger btn-sm">Delete item #@(item.ItemIndex + 1)</button>
+                        </form>
+                    }
+                    <form asp-action="AddItem" method="post">
+                        @Html.AntiForgeryToken()
+                        <input type="hidden" name="pageKey" value="@Model.PageKey" />
+                        <input type="hidden" name="sectionKey" value="@(section.SectionKey)" />
+                        <button type="submit" class="btn btn-outline-light btn-sm">+ Add item</button>
+                    </form>
+                </div>
+            }
+        </div>
+    }
+</section>

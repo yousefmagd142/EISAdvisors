@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.Globalization;
 using Microsoft.AspNetCore.WebUtilities;
 
 namespace EISAdvisors.Web.Models
@@ -7,9 +8,16 @@ namespace EISAdvisors.Web.Models
     {
         public int Id { get; set; }
         [Required, StringLength(120)] public string Title { get; set; } = string.Empty;
+        [StringLength(120)] public string? TitleAr { get; set; }
         [Required, Url, Display(Name = "YouTube URL")] public string YouTubeUrl { get; set; } = string.Empty;
         public int DisplayOrder { get; set; } = 0;
         public bool IsPublished { get; set; } = true;
+
+        public string GetLocalizedTitle()
+        {
+            var isArabic = CultureInfo.CurrentUICulture.TwoLetterISOLanguageName.Equals("ar", StringComparison.OrdinalIgnoreCase);
+            return isArabic && !string.IsNullOrWhiteSpace(TitleAr) ? TitleAr! : Title;
+        }
 
         public string GetEmbedUrl()
         {

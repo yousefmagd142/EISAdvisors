@@ -38,11 +38,17 @@ namespace EISAdvisors.Web.Services
             if (!await _db.Videos.AnyAsync())
             {
                 _db.Videos.AddRange(
-                    new Video { Title="Intro to EIS Advisors", YouTubeUrl="https://www.youtube.com/watch?v=ysz5S6PUM-U", DisplayOrder=1, IsPublished=true },
-                    new Video { Title="Our Training Approach", YouTubeUrl="https://www.youtube.com/watch?v=dQw4w9WgXcQ", DisplayOrder=2, IsPublished=true },
-                    new Video { Title="Consulting Services", YouTubeUrl="https://www.youtube.com/watch?v=jNQXAC9IVRw", DisplayOrder=3, IsPublished=true },
-                    new Video { Title="Operations Management", YouTubeUrl="https://www.youtube.com/watch?v=oHg5SJYRHA0", DisplayOrder=4, IsPublished=true }
+                    new Video { Title="Intro to EIS Advisors", TitleAr="مقدمة عن EIS Advisors", YouTubeUrl="https://www.youtube.com/watch?v=ysz5S6PUM-U", DisplayOrder=1, IsPublished=true },
+                    new Video { Title="Our Training Approach", TitleAr="منهجيتنا في التدريب", YouTubeUrl="https://www.youtube.com/watch?v=dQw4w9WgXcQ", DisplayOrder=2, IsPublished=true },
+                    new Video { Title="Consulting Services", TitleAr="الخدمات الاستشارية", YouTubeUrl="https://www.youtube.com/watch?v=jNQXAC9IVRw", DisplayOrder=3, IsPublished=true },
+                    new Video { Title="Operations Management", TitleAr="إدارة العمليات", YouTubeUrl="https://www.youtube.com/watch?v=oHg5SJYRHA0", DisplayOrder=4, IsPublished=true }
                 );
+                await _db.SaveChangesAsync();
+            }
+
+            if (!await _db.PageContents.AnyAsync())
+            {
+                _db.PageContents.AddRange(PageContentTemplates.GetSeedData());
                 await _db.SaveChangesAsync();
             }
         }

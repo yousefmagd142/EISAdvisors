@@ -18,6 +18,9 @@ a:hover{text-decoration:underline}
 .site-header{position:sticky;top:0;z-index:100;background:linear-gradient(180deg,rgba(5,7,15,.9),rgba(5,7,15,.55) 60%,transparent)}
 .site-footer{border-top:1px solid var(--border);padding:1.2rem 0;background:linear-gradient(180deg,transparent,rgba(0,0,0,.35))}
 .site-footer a{color:#d1d5db;margin-right:1rem}
+.lang-switch a{color:#aab1be;font-weight:600;font-size:.85rem}
+.lang-switch a.active{color:var(--brand)}
+.lang-switch a:hover{color:#fff;text-decoration:none}
 .skip-link{position:absolute;left:-9999px;top:auto;width:1px;height:1px;overflow:hidden}
 .skip-link:focus{left:1rem;top:1rem;width:auto;height:auto;background:#fff;color:#000;padding:.5rem .75rem;border-radius:.5rem}
 .bg-aurora{position:relative;background: radial-gradient(1200px 500px at -10% -10%, rgba(167,139,250,.18), transparent 60%), radial-gradient(1000px 500px at 110% 10%, rgba(110,231,255,.15), transparent 60%), linear-gradient(180deg,var(--bg-800),var(--bg-900));overflow:hidden}
@@ -83,7 +86,7 @@ a:hover{text-decoration:underline}
         .inset-vid .yt-card iframe {
             border-radius: .9rem;
         }
-/* Footer social — trendy gradient glow + hover color change */
+/* Footer social ï¿½ trendy gradient glow + hover color change */
 .footer-social {
     display: flex;
     gap: .7rem;

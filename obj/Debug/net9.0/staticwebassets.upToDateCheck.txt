@@ -1,5 +1,6 @@
 wwwroot\brand\hero-illustration.svg
 wwwroot\brand\logo-eis.svg
+wwwroot\css\site-rtl.css
 wwwroot\css\site.css
 wwwroot\js\site.js
 wwwroot\media\images\istockphoto-1000060742-612x612.jpg
@@ -14,4 +15,5 @@ wwwroot\media\videos\istockphoto-929555652-640_adpp_is.mp4
 D:\EISAdvisors-master\EISAdvisors-master\wwwroot\brand\hero-illustration.svg
 D:\EISAdvisors-master\EISAdvisors-master\wwwroot\brand\logo-eis.svg
 D:\EISAdvisors-master\EISAdvisors-master\wwwroot\js\site.js
+D:\EISAdvisors-master\EISAdvisors-master\wwwroot\css\site-rtl.css
 D:\EISAdvisors-master\EISAdvisors-master\wwwroot\css\site.css

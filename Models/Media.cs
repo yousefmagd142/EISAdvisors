@@ -1,4 +1,5 @@
 using System.ComponentModel.DataAnnotations;
+using System.ComponentModel.DataAnnotations.Schema;
 
 namespace EISAdvisors.Web.Models
 {
@@ -26,5 +27,13 @@ namespace EISAdvisors.Web.Models
         public string Description { get; set; } = string.Empty;
 
         public bool IsActive { get; set; } = true;
+
+        /// <summary>
+        /// FilePath is stored with the app-relative "~/" prefix. Razor's tag-helper URL resolution only
+        /// rewrites "~/" for attribute values known at compile time, not values from a C# expression like
+        /// @media.FilePath, so views should render this instead of FilePath directly.
+        /// </summary>
+        [NotMapped]
+        public string ResolvedPath => FilePath.StartsWith("~/", StringComparison.Ordinal) ? FilePath[1..] : FilePath;
     }
 }

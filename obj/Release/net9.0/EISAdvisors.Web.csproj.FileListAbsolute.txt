@@ -208,7 +208,6 @@ D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\compressed\v0zgfp0y5
 D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\compressed\yfc7ypekbg-{0}-mlv21k5csn-mlv21k5csn.gz
 D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\compressed\i12i9pkxo3-{0}-jsstrcbjng-jsstrcbjng.gz
 D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\compressed\flrvolrn2g-{0}-jfk4v1mrof-jfk4v1mrof.gz
-D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\compressed\1rajvl5f8l-{0}-4fjfh2s6rd-4fjfh2s6rd.gz
 D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\compressed\vwpkgmbutu-{0}-29yfnir1fw-29yfnir1fw.gz
 D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\staticwebassets.build.json
 D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\staticwebassets.build.json.cache
@@ -222,3 +221,6 @@ D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\refint\EISAdvisors.W
 D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\EISAdvisors.Web.pdb
 D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\EISAdvisors.Web.genruntimeconfig.cache
 D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\ref\EISAdvisors.Web.dll
+D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\EISAdvisors.Web.sourcelink.json
+D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\compressed\m3m4x8i2xv-{0}-3wqjgugkbj-3wqjgugkbj.gz
+D:\EISAdvisors-master\EISAdvisors-master\obj\Release\net9.0\compressed\1rajvl5f8l-{0}-kv99fran69-kv99fran69.gz

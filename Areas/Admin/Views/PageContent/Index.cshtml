@@ -1,0 +1,18 @@
+@model string[]
+@{ ViewData["Title"] = "Page Content"; }
+
+<section class="container section reveal">
+    <h1 class="mb-4">Page Content</h1>
+    <p class="text-muted mb-4">Edit the text, images, videos and links shown on each public page, in English and Arabic.</p>
+
+    <div class="row g-3">
+        @foreach (var pageKey in Model)
+        {
+            <div class="col-md-4 col-lg-3">
+                <a class="card-glass frame glow p-3 d-block text-center h-100" asp-action="Edit" asp-route-pageKey="@pageKey">
+                    <div class="h5 mb-0">@pageKey</div>
+                </a>
+            </div>
+        }
+    </div>
+</section>

@@ -17,13 +17,13 @@
                 @if (Model.MediaType == "Image")
                 {
                     <div style="border-radius: 8px; overflow: hidden;">
-                        <img src="@Model.FilePath" alt="@Model.Description" class="img-fluid w-100" />
+                        <img src="@Model.ResolvedPath" alt="@Model.Description" class="img-fluid w-100" />
                     </div>
                 }
                 else
                 {
                     <div style="border-radius: 8px; overflow: hidden;">
-                        <video src="@Model.FilePath" controls class="w-100" style="max-height: 300px;"></video>
+                        <video src="@Model.ResolvedPath" controls class="w-100" style="max-height: 300px;"></video>
                     </div>
                 }
             </div>

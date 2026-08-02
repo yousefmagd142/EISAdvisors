@@ -65,14 +65,14 @@
                             @if (media.MediaType == "Image")
                             {
                                 <div class="mb-3 position-relative" style="height: 200px; overflow: hidden; border-radius: 8px;">
-                                    <img src="@media.FilePath" alt="@media.Description" class="img-fluid h-100 w-100 object-fit-cover" style="object-fit: cover;" />
+                                    <img src="@media.ResolvedPath" alt="@media.Description" class="img-fluid h-100 w-100 object-fit-cover" style="object-fit: cover;" />
                                 </div>
                             }
                             else
                             {
                                 <div class="mb-3 position-relative" style="height: 200px; overflow: hidden; border-radius: 8px;">
                                     <video class="h-100 w-100" style="object-fit: cover;" controls>
-                                        <source src="@media.FilePath" />
+                                        <source src="@media.ResolvedPath" />
                                         Your browser does not support the video tag.
                                     </video>
                                 </div>
